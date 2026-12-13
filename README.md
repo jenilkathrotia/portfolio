@@ -71,7 +71,7 @@ Then visit `http://localhost:8000`.
 ## Connect
 
 - **Email:** kathrotiyajenil3@gmail.com
-- **LinkedIn:** [jenil-kathrotiya](https://www.linkedin.com/in/jenil-kathrotiya-655935257)
+- **LinkedIn:** [jenil-kathrotiya](https://www.linkedin.com/in/jenil-kathrotiya)
 - **GitHub:** [jenilkathrotia](https://github.com/jenilkathrotia)
 
 ---
