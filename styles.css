@@ -447,7 +447,7 @@ a{ color: inherit; text-decoration: none; }
   overflow: hidden;
 }
 .hobby-image{
-  height: 180px;
+  height: 340px;
   overflow: hidden;
   position: relative;
   background-size: cover;
@@ -483,6 +483,13 @@ a{ color: inherit; text-decoration: none; }
 }
 .hobby-card.image:hover .hobby-image img{
   transform: scale(1.05);
+}
+.hobby-image.fill::before{
+  display: none;
+}
+.hobby-image.fill img{
+  object-fit: cover;
+  object-position: center 55%;
 }
 .hobby-content{ padding: 16px 18px; }
 .hobby-title{
