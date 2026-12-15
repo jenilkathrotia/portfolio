@@ -152,6 +152,20 @@
           <li><strong>Bet 4: grade on unseen ground.</strong> Final test ran on 2 categories the system never saw. Held up. That's the only score we brag about.</li>
         </ul>
 
+        <p>The three rules that run the system, written out:</p>
+        <div class="math">
+          keep(<span class="var">c</span>) = 𝟙[ quote(<span class="var">c</span>) ⊆ review(<span class="var">c</span>) ]
+          <span class="label">THE QUOTE CHECK: AN EXTRACTION SURVIVES ONLY IF ITS QUOTE IS A LITERAL SUBSTRING OF THE REVIEW</span>
+        </div>
+        <div class="math">
+          <span class="var">θ</span>* = argmin<sub><span class="var">θ</span></sub> Σ<sub><span class="var">i</span></sub> ℓ( <span class="var">f<sub>θ</sub></span>(<span class="var">x<sub>i</sub></span>), <span class="var">T</span>(<span class="var">x<sub>i</sub></span>) )
+          <span class="label">DISTILLATION: THE STUDENT <span class="var">f</span> IS TRAINED TO REPRODUCE THE TEACHER <span class="var">T</span>'S LABELS ON ~16K REVIEWS</span>
+        </div>
+        <div class="math">
+          Score(<span class="var">p</span>) = rate(<span class="var">p</span>) × severity(<span class="var">p</span>)
+          <span class="label">RANKING: HOW OFTEN A PROBLEM APPEARS × HOW BAD IT IS WHEN IT DOES (PLUS TREND AND CHURN TERMS)</span>
+        </div>
+
         <figure class="post-figure">
           <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sketch bar chart of how often AI summaries contain invented content: 70 percent XSum 2020, 24 percent GPT-3.5 dialogue summaries 2024, about 10 percent frontier models 2026, and SupportSpy policy: unverified means deleted" style="width:100%;height:auto;background:#fffdf4;border:1px solid #00000022;border-radius:10px;">
             <style>
@@ -210,6 +224,19 @@
           <tr><td><strong>90%</strong></td><td>Topic agreement when two of us labeled the same reviews independently: 27 of 30.</td></tr>
         </table>
 
+        <p>The score everything hangs on is span-level F1 with a 1-word partial match rule (Shah et al.): precision asks "of what the model extracted, how much was right," recall asks "of what a human found, how much did the model get."</p>
+        <div class="math">
+          F1 = 2<span class="var">PR</span> / (<span class="var">P</span> + <span class="var">R</span>) ,&nbsp;&nbsp;&nbsp; retention = 0.343 / 0.499 ≈ 69%
+          <span class="label">THE STUDENT KEEPS ROUGHLY ⅔ OF THE TEACHER'S EXTRACTION QUALITY AT 0% OF ITS COST</span>
+        </div>
+
+        <h3>The scaling curve</h3>
+        <p>Does more teacher data buy a better student? We trained four students on 1.4K, 3.4K, 8K, and 16K teacher-labeled reviews. The curve answers the question and then flattens:</p>
+        <figure class="post-figure">
+          <img src="assets/size-scaling-curve.png" alt="Line chart from the SupportSpy repo: student span F1 versus training-set size with 95% bootstrap confidence intervals. F1 rises from 0.272 at 1.4K reviews to 0.339 at 8K, then flattens at 0.343 for 16K. The Claude teacher's 0.499 is a dashed red ceiling line." loading="lazy"/>
+          <figcaption>Straight from the repo: 0.272 → 0.298 → 0.339 → 0.343. The jump from 8K to 16K training reviews buys almost nothing. Whatever separates the student (0.343) from the teacher's dashed line (0.499) isn't data volume; it's model capacity. That one figure set our whole year-2 roadmap: don't label more, route the hard cases upward.</figcaption>
+        </figure>
+
         <h3>What didn't work</h3>
         <ul>
           <li>The student's 0.34 is honest but not close to the teacher. Uncertainty routing (send only the hard cases to the teacher) is the obvious next step we didn't have time to ship.</li>
@@ -238,6 +265,11 @@
           <li>Distill the expensive model into a free one; route only hard cases upward.</li>
           <li>Grade on data the system never saw. Publish the weak numbers with the strong ones.</li>
         </ol>
+
+        <figure class="post-figure">
+          <a href="https://supportspy-dashboard-kathrotiyajenil3-6016s-projects.vercel.app" target="_blank" rel="noreferrer"><img src="assets/dashboard.png" alt="The live SupportSpy dashboard: headline reads 'We read 76,519 App Store reviews and ranked what people complain about most', with a real quoted review and the pipeline numbers 76,519 reviews, 75,244 complaints, 260 ranked groups." loading="lazy"/></a>
+          <figcaption>The live dashboard. The quote under the headline is a real review, linked to its App Store source. Click through and check any claim in this post.</figcaption>
+        </figure>
 
         <p>
           Receipts: <a href="https://github.com/sjsu-cs163-f26/Team-9-SupportSpy-Labs" target="_blank" rel="noreferrer">code on GitHub</a> ·
