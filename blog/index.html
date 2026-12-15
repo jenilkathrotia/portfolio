@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog | Jenil Kathrotia</title>
+  <meta name="description" content="Notes on data science, ML systems, and getting hired. Written from real projects and research." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topbar" id="top">
+    <nav class="nav wrap">
+      <a class="brand" href="../index.html">JENIL<span class="dot">®</span></a>
+
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html#projects">PROJECTS</a></li>
+        <li><a href="../index.html#about">ABOUT</a></li>
+        <li><a href="../index.html#experience">EXPERIENCE</a></li>
+        <li><a href="index.html">BLOG</a></li>
+        <li>
+          <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">
+            DARK MODE
+          </button>
+        </li>
+        <li><a class="pill dark" href="../index.html#contact">GET IN TOUCH</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="section" aria-label="Blog">
+      <h2 class="section-title">BLOG</h2>
+      <p class="sub">Notes from my projects and research. Written to be useful, not impressive.</p>
+
+      <div class="blog-list">
+        <a class="blog-card panel" href="sentiment-is-dead-evidence-wins.html">
+          <div class="blog-card-meta">POST 01 · DECEMBER 2026 · ML SYSTEMS × RESEARCH</div>
+          <h3 class="blog-card-title">The Feedback Industry Sells Scores. We Built Receipts.</h3>
+          <p class="blog-card-sub">Sentiment dashboards average over errors. LLM summaries invent content. We made verified evidence the core primitive instead, and distilled the whole thing down to laptop cost.</p>
+        </a>
+      </div>
+    </section>
+    <footer class="footer">
+      <div>© <span id="year"></span> Jenil Kathrotia</div>
+      <a class="meta" href="../index.html">← BACK TO PORTFOLIO</a>
+    </footer>
+  </main>
+
+  <script src="../script.js"></script>
+</body>
+</html>

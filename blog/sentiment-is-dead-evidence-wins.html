@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Feedback Industry Sells Scores. We Built Receipts. | Jenil Kathrotia</title>
+  <meta name="description" content="Sentiment dashboards average over errors and LLM summaries invent content. We made verified evidence the core primitive instead, and distilled the whole thing down to laptop cost." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topbar" id="top">
+    <nav class="nav wrap">
+      <a class="brand" href="../index.html">JENIL<span class="dot">®</span></a>
+
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html#projects">PROJECTS</a></li>
+        <li><a href="../index.html#about">ABOUT</a></li>
+        <li><a href="../index.html#experience">EXPERIENCE</a></li>
+        <li><a href="index.html">BLOG</a></li>
+        <li>
+          <button class="pill" id="themeToggle" type="button" aria-label="Toggle dark mode">
+            DARK MODE
+          </button>
+        </li>
+        <li><a class="pill dark" href="../index.html#contact">GET IN TOUCH</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <article class="post">
+      <header class="post-header">
+        <div class="post-meta">POST 01 · DECEMBER 2026 · 4 MIN READ</div>
+        <h1 class="post-title">The Feedback Industry Sells Scores. We Built Receipts.</h1>
+        <p class="post-meta">By Jenil Kathrotia · Data Science @ San Jose State University</p>
+      </header>
+
+      <div class="post-body">
+        <p>
+          A $100K/year dashboard can tell you sentiment dropped 4 points.<br/>
+          It cannot tell you which button broke.<br/>
+          We think that's the wrong product. So we built the opposite one.
+        </p>
+
+        <h2>The market, in one line each</h2>
+        <ul>
+          <li><strong>Medallia, Qualtrics XM</strong>: sentiment and emotion scores at enterprise contracts, commonly $100K+ <a href="#s1">[1]</a>.</li>
+          <li><strong>Viable</strong>: pipes your feedback through GPT and hands back a summary. Unverified <a href="#s2">[2]</a>.</li>
+          <li><strong>Appbot, AppFollow</strong>: sentiment timelines for app reviews, $49–599/mo <a href="#s3">[3]</a>.</li>
+          <li><strong>Thematic</strong>: sells "every topic comes with supporting verbatims" as a <em>premium feature</em> <a href="#s4">[4]</a>.</li>
+        </ul>
+        <p>
+          Evidence as an upsell. That's the tell.<br/>
+          Evidence should be the primitive.
+        </p>
+
+        <h2>Three cracks in the standard stack</h2>
+        <ul>
+          <li><strong>Sentiment has a ceiling.</strong> Best models catch sarcasm ~70–75% of the time. Humans only agree ~80% <a href="#s5">[5]</a>. "Not bad at all" still misclassifies <a href="#s6">[6]</a>. A score silently averages over all of it.</li>
+          <li><strong>Summaries lie.</strong> 70%+ of abstractive summaries in Google's XSum study contained hallucinated content <a href="#s7">[7]</a>. Frontier models in 2026 still invent content in ~1 of 10–15 summaries <a href="#s8">[8]</a>.</li>
+          <li><strong>Nobody trusts the black box.</strong> Only 46% of people trust AI output (KPMG, 48K respondents) <a href="#s9">[9]</a>. 6 in 10 leaders have delayed or killed an AI deployment over trust <a href="#s10">[10]</a>.</li>
+        </ul>
+
+        <figure class="post-figure">
+          <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flowchart comparing the market pipeline (reviews to sentiment model to score to dashboard, ending in 'what broke?') with the SupportSpy pipeline (reviews to teacher LLM to quote check to distilled student to ranked problems with receipts)" style="width:100%;height:auto;background:#fffdf4;border:1px solid #00000022;border-radius:10px;">
+            <style>
+              .ck{font-family:'Caveat',cursive;font-size:22px;fill:#222;}
+              .ck-s{font-family:'Caveat',cursive;font-size:15px;fill:#777;}
+              .ck-r{font-family:'Caveat',cursive;font-size:17px;fill:#b3362a;}
+              .ck-g{font-family:'Caveat',cursive;font-size:17px;fill:#2e6b34;}
+              .cbx{fill:none;stroke:#222;stroke-width:2;}
+              .car{stroke:#222;stroke-width:1.8;fill:none;marker-end:url(#ch);}
+            </style>
+            <defs>
+              <marker id="ch" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+                <path d="M0,0 L9,4 L0,8" fill="none" stroke="#222" stroke-width="1.5"/>
+              </marker>
+            </defs>
+            <text x="380" y="36" text-anchor="middle" class="ck" style="font-size:28px;">two ways to read 76,519 reviews</text>
+
+            <text x="60" y="88" class="ck" style="font-size:24px;">the market:</text>
+            <rect x="60" y="105" width="110" height="46" rx="9" class="cbx" transform="rotate(-0.8 115 128)"/>
+            <text x="115" y="133" text-anchor="middle" class="ck">reviews</text>
+            <path d="M175 128 H 215" class="car"/>
+            <rect x="222" y="105" width="150" height="46" rx="9" class="cbx" transform="rotate(0.7 297 128)"/>
+            <text x="297" y="133" text-anchor="middle" class="ck">sentiment model</text>
+            <text x="297" y="168" text-anchor="middle" class="ck-r">~70% on sarcasm</text>
+            <path d="M377 128 H 417" class="car"/>
+            <rect x="424" y="105" width="110" height="46" rx="9" class="cbx" transform="rotate(-0.6 479 128)"/>
+            <text x="479" y="133" text-anchor="middle" class="ck">a score</text>
+            <text x="479" y="168" text-anchor="middle" class="ck-r">errors averaged in</text>
+            <path d="M539 128 H 579" class="car"/>
+            <rect x="586" y="105" width="120" height="46" rx="9" class="cbx" transform="rotate(0.8 646 128)"/>
+            <text x="646" y="133" text-anchor="middle" class="ck">dashboard</text>
+            <text x="646" y="168" text-anchor="middle" class="ck-r">"what broke?" ¯\_(ツ)_/¯</text>
+
+            <text x="60" y="238" class="ck" style="font-size:24px;">ours:</text>
+            <rect x="60" y="255" width="110" height="46" rx="9" class="cbx" transform="rotate(0.8 115 278)"/>
+            <text x="115" y="283" text-anchor="middle" class="ck">reviews</text>
+            <path d="M175 278 H 207" class="car"/>
+            <rect x="214" y="255" width="128" height="46" rx="9" class="cbx" transform="rotate(-0.7 278 278)"/>
+            <text x="278" y="276" text-anchor="middle" class="ck">teacher LLM</text>
+            <text x="278" y="296" text-anchor="middle" class="ck-s">pulls exact words</text>
+            <path d="M347 278 H 379" class="car"/>
+            <rect x="386" y="255" width="122" height="46" rx="9" class="cbx" transform="rotate(0.6 447 278)"/>
+            <text x="447" y="276" text-anchor="middle" class="ck">quote check</text>
+            <text x="447" y="296" text-anchor="middle" class="ck-s">not in review? deleted</text>
+            <text x="447" y="330" text-anchor="middle" class="ck-g">caught 1.3% invented</text>
+            <path d="M513 278 H 545" class="car"/>
+            <rect x="552" y="255" width="154" height="46" rx="9" class="cbx" transform="rotate(-0.5 629 278)"/>
+            <text x="629" y="276" text-anchor="middle" class="ck">distilled student</text>
+            <text x="629" y="296" text-anchor="middle" class="ck-s">runs free on a laptop</text>
+            <path d="M629 310 C 620 345, 560 368, 480 378" class="car"/>
+            <text x="300" y="390" text-anchor="middle" class="ck" style="font-size:25px;">260 ranked problems, every one with receipts</text>
+            <text x="300" y="414" text-anchor="middle" class="ck-g">click any problem → the real quotes behind it</text>
+          </svg>
+          <figcaption>Tiny difference in the pipeline. Whole different product at the end.</figcaption>
+        </figure>
+
+        <h2>Our four bets</h2>
+        <ul>
+          <li><strong>Bet 1: receipts beat scores.</strong> Every problem links to the exact user quotes behind it. The claim is checkable in one click. No incumbent makes that the core unit <a href="#s4">[4]</a>.</li>
+          <li><strong>Bet 2: verify, don't trust.</strong> Every extracted complaint passes a quote check: if the words aren't in the review, it's deleted. Our teacher invented 2 of 150. Both caught.</li>
+          <li><strong>Bet 3: distill the expensive brain.</strong> Teach a small model to copy the big one, then run it for free. The industry agrees now: OpenAI shipped distillation in its API, AWS claims distilled models run up to 75% cheaper <a href="#s11">[11]</a><a href="#s12">[12]</a>. We did it on a student budget first.</li>
+          <li><strong>Bet 4: grade on unseen ground.</strong> Final test ran on 2 categories the system never saw. Held up. That's the only score we brag about.</li>
+        </ul>
+
+        <figure class="post-figure">
+          <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sketch bar chart of how often AI summaries contain invented content: 70 percent XSum 2020, 24 percent GPT-3.5 dialogue summaries 2024, about 10 percent frontier models 2026, and SupportSpy policy: unverified means deleted" style="width:100%;height:auto;background:#fffdf4;border:1px solid #00000022;border-radius:10px;">
+            <style>
+              .bk{font-family:'Caveat',cursive;font-size:21px;fill:#222;}
+              .bk-s{font-family:'Caveat',cursive;font-size:15px;fill:#777;}
+              .bar{fill:#2a2a2a;opacity:.85;}
+            </style>
+            <text x="380" y="38" text-anchor="middle" class="bk" style="font-size:28px;">how often AI summaries invent things</text>
+            <line x1="90" y1="250" x2="700" y2="250" stroke="#222" stroke-width="2"/>
+            <rect x="120" y="76" width="70" height="174" rx="4" class="bar" transform="rotate(-0.5 155 160)"/>
+            <text x="155" y="68" text-anchor="middle" class="bk">70%+</text>
+            <text x="155" y="276" text-anchor="middle" class="bk">XSum study</text>
+            <text x="155" y="296" text-anchor="middle" class="bk-s">Google, 2020</text>
+            <rect x="280" y="190" width="70" height="60" rx="4" class="bar" transform="rotate(0.6 315 215)"/>
+            <text x="315" y="182" text-anchor="middle" class="bk">24%</text>
+            <text x="315" y="276" text-anchor="middle" class="bk">GPT-3.5</text>
+            <text x="315" y="296" text-anchor="middle" class="bk-s">TofuEval, 2024</text>
+            <rect x="440" y="225" width="70" height="25" rx="4" class="bar" transform="rotate(-0.6 475 237)"/>
+            <text x="475" y="217" text-anchor="middle" class="bk">~10%</text>
+            <text x="475" y="276" text-anchor="middle" class="bk">frontier, 2026</text>
+            <text x="475" y="296" text-anchor="middle" class="bk-s">Vectara leaderboard</text>
+            <text x="620" y="240" text-anchor="middle" class="bk" style="font-size:24px;">0 kept</text>
+            <text x="620" y="276" text-anchor="middle" class="bk">SupportSpy policy</text>
+            <text x="620" y="296" text-anchor="middle" class="bk-s">unverified = deleted</text>
+          </svg>
+          <figcaption>You can't stop a model from inventing. You can refuse to publish what it invented.</figcaption>
+        </figure>
+
+        <h2>Follow one review through the pipeline</h2>
+        <p>Click each stage. Tiny example, real mechanics.</p>
+        <div class="pipe-demo" id="pipeDemo">
+          <div class="pipe-stages">
+            <button class="pipe-stage active" data-stage="0">1 · review</button>
+            <button class="pipe-stage" data-stage="1">2 · teacher</button>
+            <button class="pipe-stage" data-stage="2">3 · quote check</button>
+            <button class="pipe-stage" data-stage="3">4 · student</button>
+            <button class="pipe-stage" data-stage="4">5 · ranked</button>
+          </div>
+          <div class="pipe-card" id="pipeCard">
+            <div class="pipe-note" id="pipeNote"></div>
+            <div class="pipe-body" id="pipeBody"></div>
+          </div>
+        </div>
+
+        <h2>Why this matters beyond one class project</h2>
+        <p>
+          The pattern generalizes:<br/>
+          big model extracts → cheap check verifies → small model scales → humans see evidence, not vibes.
+        </p>
+        <ul>
+          <li>Works for support tickets, survey verbatims, sales calls, bug reports.</li>
+          <li>Gets cheaper every year: distillation is now a product at OpenAI, AWS, and Google <a href="#s11">[11]</a><a href="#s12">[12]</a>.</li>
+          <li>And it answers the trust problem directly: you don't have to believe our model. You can read the quote.</li>
+        </ul>
+
+        <p>
+          Receipts: <a href="https://github.com/sjsu-cs163-f26/Team-9-SupportSpy-Labs" target="_blank" rel="noreferrer">code on GitHub</a> ·
+          <a href="https://supportspy-dashboard-kathrotiyajenil3-6016s-projects.vercel.app" target="_blank" rel="noreferrer">live dashboard</a>.<br/>
+          Think one of our bets is wrong? <a href="../index.html#contact">Tell me which one.</a>
+        </p>
+
+        <h2 id="sources">Sources</h2>
+        <ol class="post-sources">
+          <li id="s1">Third-party contract trackers on Medallia/Qualtrics pricing. <a href="https://formbricks.com/blog/clarabridge-competitors" target="_blank" rel="noreferrer">formbricks.com</a></li>
+          <li id="s2">Viable: "How Viable works." <a href="https://www.askviable.com/blog/how-viable-works" target="_blank" rel="noreferrer">askviable.com</a></li>
+          <li id="s3">App review tool comparison and pricing. <a href="https://appfollow.io/blog/appstore-review-management-software" target="_blank" rel="noreferrer">appfollow.io</a></li>
+          <li id="s4">Thematic vs Chattermill vs Enterpret comparison. <a href="https://skimle.com/blog/thematic-vs-chattermill-vs-enterpret-feedback-analytics-2026" target="_blank" rel="noreferrer">skimle.com</a></li>
+          <li id="s5">Rani (2025), sarcasm detection ceiling, Intl. J. of Distributed Sensor Networks. <a href="https://onlinelibrary.wiley.com/doi/10.1155/dsn/8479411" target="_blank" rel="noreferrer">wiley.com</a></li>
+          <li id="s6">Deep learning sentiment limitations review, Artificial Intelligence Review (Springer, 2024). <a href="https://link.springer.com/article/10.1007/s10462-023-10651-9" target="_blank" rel="noreferrer">springer.com</a></li>
+          <li id="s7">Maynez et al., "On Faithfulness and Factuality in Abstractive Summarization," ACL 2020. <a href="https://arxiv.org/abs/2005.00661" target="_blank" rel="noreferrer">arxiv.org</a></li>
+          <li id="s8">Vectara Hallucination (HHEM) Leaderboard, updated 2026. <a href="https://github.com/vectara/hallucination-leaderboard" target="_blank" rel="noreferrer">github.com/vectara</a> (methodology debated: it's a judge-model proxy)</li>
+          <li id="s9">KPMG × University of Melbourne, "Trust in AI" global study, 2025. <a href="https://kpmg.com/xx/en/our-insights/ai-and-technology/trust-attitudes-and-use-of-ai.html" target="_blank" rel="noreferrer">kpmg.com</a></li>
+          <li id="s10">Forrester via Harvard Business Review, "AI Has a Trust Problem," 2024. <a href="https://hbr.org/sponsored/2024/09/ai-has-a-trust-problem-heres-how-to-fix-it" target="_blank" rel="noreferrer">hbr.org</a></li>
+          <li id="s11">OpenAI: Model Distillation in the API, 2024. <a href="https://openai.com/index/api-model-distillation/" target="_blank" rel="noreferrer">openai.com</a></li>
+          <li id="s12">AWS: Bedrock Model Distillation ("up to 500% faster, 75% cheaper"), Dec 2024. <a href="https://aws.amazon.com/blogs/aws/build-faster-more-cost-efficient-highly-accurate-models-with-amazon-bedrock-model-distillation-preview/" target="_blank" rel="noreferrer">aws.amazon.com</a></li>
+          <li>Also: Sanh et al., DistilBERT (97% of BERT at 40% smaller), 2019. <a href="https://arxiv.org/abs/1910.01108" target="_blank" rel="noreferrer">arxiv.org</a> · TofuEval, NAACL 2024. <a href="https://aclanthology.org/2024.naacl-long.251.pdf" target="_blank" rel="noreferrer">aclanthology.org</a></li>
+        </ol>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <div>© <span id="year"></span> Jenil Kathrotia</div>
+      <a class="meta" href="index.html">← ALL POSTS</a>
+    </footer>
+  </main>
+
+  <script src="../script.js"></script>
+  <script>
+    (function () {
+      var stages = [
+        {
+          note: "a real-world style 1-star review lands",
+          body: '<em>"Love the workouts but the app logs me out every single time I switch profiles. Fix it or I\'m done."</em>'
+        },
+        {
+          note: "the teacher LLM pulls the complaint in the user's exact words",
+          body: 'complaint: <strong>"logs me out every single time I switch profiles"</strong><br/>topic: authentication · severity: 4/5 · churn risk: yes ("or I\'m done")'
+        },
+        {
+          note: "the safety net: is that quote really in the review?",
+          body: 'string match against the original text → <strong>found ✓ kept</strong><br/><span class="pipe-dim">if the teacher had invented a quote (it did, 2 times in 150): deleted, never shown</span>'
+        },
+        {
+          note: "the distilled student does the same job on the other 76,000 reviews",
+          body: 'same label, same format<br/><strong>cost: $0</strong> · runs on a laptop CPU · kept ~69% of the teacher\'s accuracy'
+        },
+        {
+          note: "the complaint joins its problem group, ranked by frequency × severity",
+          body: 'problem: <strong>"forced logout on profile switch"</strong><br/>every report behind it is a real quote. click any problem on the dashboard: receipts.'
+        }
+      ];
+      var btns = document.querySelectorAll('.pipe-stage');
+      var note = document.getElementById('pipeNote');
+      var body = document.getElementById('pipeBody');
+      function show(i) {
+        btns.forEach(function (b, j) { b.classList.toggle('active', i === j); });
+        note.textContent = stages[i].note;
+        body.innerHTML = stages[i].body;
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () { show(Number(b.dataset.stage)); });
+      });
+      show(0);
+    })();
+  </script>
+</body>
+</html>
