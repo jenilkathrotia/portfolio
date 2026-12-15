@@ -47,7 +47,27 @@
           We think that's the wrong product. So we built the opposite one.
         </p>
 
-        <h2>The current market</h2>
+        <h2>Where we are, and where we're going</h2>
+        <p>By the end of this post you'll be able to explain, in plain words:</p>
+        <ol>
+          <li>Why a sentiment score can't tell you what actually broke.</li>
+          <li>How often AI summaries invent content, with the studies behind the numbers.</li>
+          <li>What a quote check is, and why it deletes rather than flags.</li>
+          <li>How distillation turns an expensive model into a free one, and why Google and AWS now do the same thing.</li>
+          <li>Why the only test score worth bragging about comes from data the system never saw.</li>
+        </ol>
+
+        <p><strong>New words in this post:</strong></p>
+        <table>
+          <tr><th>Word</th><th>Plain meaning</th></tr>
+          <tr><td><strong>Teacher model</strong></td><td>A big, expensive LLM (Claude, in our case) that does the task well. Too costly to run on everything.</td></tr>
+          <tr><td><strong>Distillation</strong></td><td>Training a small, cheap model to copy the teacher's answers. The copy runs for free; the teacher stays home.</td></tr>
+          <tr><td><strong>Hallucination</strong></td><td>When a model states something that isn't in the source. Not a bug you fix once; a property you design around.</td></tr>
+          <tr><td><strong>Quote check</strong></td><td>A verification step that asks one question: are these words literally in the review? No means deleted.</td></tr>
+          <tr><td><strong>F1</strong></td><td>One score, 0 to 1, balancing "did it find the complaint" and "did it get the exact words." Higher is better.</td></tr>
+        </table>
+
+        <h2>1. What the market sells today</h2>
         <ul>
           <li><strong>Medallia and Qualtrics XM</strong> dominate the enterprise tier. Both are built around sentiment and emotion scoring, with contracts that commonly run past $100K per year <a href="#s1">[1]</a>.</li>
           <li><strong>Viable</strong> represents the newer LLM-first approach: it pipes your feedback through GPT and returns a generated summary, with no verification layer between the model and the customer <a href="#s2">[2]</a>.</li>
@@ -60,7 +80,7 @@
           everything else derived from it.
         </p>
 
-        <h2>Where the standard stack breaks</h2>
+        <h2>2. Where the standard stack breaks</h2>
         <ul>
           <li><strong>Sentiment has a ceiling.</strong> Best models catch sarcasm ~70–75% of the time. Humans only agree ~80% <a href="#s5">[5]</a>. "Not bad at all" still misclassifies <a href="#s6">[6]</a>. A score silently averages over all of it.</li>
           <li><strong>Summaries lie.</strong> 70%+ of abstractive summaries in Google's XSum study contained hallucinated content <a href="#s7">[7]</a>. Frontier models in 2026 still invent content in ~1 of 10–15 summaries <a href="#s8">[8]</a>.</li>
@@ -123,7 +143,8 @@
           <figcaption>Tiny difference in the pipeline. Whole different product at the end.</figcaption>
         </figure>
 
-        <h2>Our four bets</h2>
+        <h2>3. The recipe: evidence as the primitive</h2>
+        <p>Our pipeline makes four design bets. Each one is a direct answer to a crack in section 2.</p>
         <ul>
           <li><strong>Bet 1: receipts beat scores.</strong> Every problem links to the exact user quotes behind it. The claim is checkable in one click. No incumbent makes that the core unit <a href="#s4">[4]</a>.</li>
           <li><strong>Bet 2: verify, don't trust.</strong> Every extracted complaint passes a quote check: if the words aren't in the review, it's deleted. Our teacher invented 2 of 150. Both caught.</li>
@@ -159,7 +180,7 @@
           <figcaption>You can't stop a model from inventing. You can refuse to publish what it invented.</figcaption>
         </figure>
 
-        <h2>Follow one review through the pipeline</h2>
+        <h2>4. One review, step by step</h2>
         <p>Click through the five stages below. The review is an example; the mechanics are exactly what runs in the system.</p>
         <div class="pipe-demo" id="pipeDemo">
           <div class="pipe-stages">
@@ -175,7 +196,29 @@
           </div>
         </div>
 
-        <h2>Why this matters</h2>
+        <h2>5. The numbers, all of them</h2>
+        <p>Every figure below is in the repo. Nothing cherry-picked; the weak ones are here too.</p>
+        <table>
+          <tr><th>Number</th><th>What it means</th></tr>
+          <tr><td><strong>76,519</strong></td><td>Reviews processed: 60 apps, 5 categories.</td></tr>
+          <tr><td><strong>75,244</strong></td><td>Complaints the student model extracted from those reviews.</td></tr>
+          <tr><td><strong>260</strong></td><td>Ranked problems after clustering, ordered by frequency × severity.</td></tr>
+          <tr><td><strong>0.50</strong></td><td>Teacher F1 on 150 hand-labeled reviews. The ceiling of our setup.</td></tr>
+          <tr><td><strong>0.34</strong></td><td>Student F1 on the same set. About 69% of the teacher, at zero inference cost.</td></tr>
+          <tr><td><strong>0.41 vs 0.50</strong></td><td>Student vs teacher on the held-out test: 100 reviews from 2 categories neither model saw during development. The student didn't drop.</td></tr>
+          <tr><td><strong>2 of 150 (1.3%)</strong></td><td>Complaints the teacher invented. Both caught by the quote check and deleted.</td></tr>
+          <tr><td><strong>90%</strong></td><td>Topic agreement when two of us labeled the same reviews independently: 27 of 30.</td></tr>
+        </table>
+
+        <h3>What didn't work</h3>
+        <ul>
+          <li>The student's 0.34 is honest but not close to the teacher. Uncertainty routing (send only the hard cases to the teacher) is the obvious next step we didn't have time to ship.</li>
+          <li>F1 0.50 sounds low until you know the metric: it requires near-exact word overlap with a human label. It still means half the extractions miss something a human caught.</li>
+          <li>Clustering merges aggressively. A few of the 260 problems are really two problems wearing one label.</li>
+        </ul>
+        <p>We'd rather publish those three sentences than have someone find them in the repo first.</p>
+
+        <h2>6. Why this matters</h2>
         <p>
           The pattern generalizes:<br/>
           big model extracts → cheap check verifies → small model scales → humans see evidence, not vibes.
@@ -186,6 +229,15 @@
           <li>Distillation itself went from research trick to product line: OpenAI ships it in their API, AWS sells it on Bedrock, and Google built Gemini Flash by distilling Gemini Pro <a href="#s11">[11]</a><a href="#s12">[12]</a>.</li>
           <li>And it answers the trust problem directly. You don't have to believe our model. You can read the quote.</li>
         </ul>
+
+        <h2>Recap, in five lines</h2>
+        <ol>
+          <li>Sentiment scores average over their own errors; they can't name what broke.</li>
+          <li>LLM summaries invent content at measurable rates, even at the frontier.</li>
+          <li>So verify: if the quote isn't in the review, delete the extraction.</li>
+          <li>Distill the expensive model into a free one; route only hard cases upward.</li>
+          <li>Grade on data the system never saw. Publish the weak numbers with the strong ones.</li>
+        </ol>
 
         <p>
           Receipts: <a href="https://github.com/sjsu-cs163-f26/Team-9-SupportSpy-Labs" target="_blank" rel="noreferrer">code on GitHub</a> ·
