@@ -47,19 +47,20 @@
           We think that's the wrong product. So we built the opposite one.
         </p>
 
-        <h2>The market, in one line each</h2>
+        <h2>The current market</h2>
         <ul>
-          <li><strong>Medallia, Qualtrics XM</strong>: sentiment and emotion scores at enterprise contracts, commonly $100K+ <a href="#s1">[1]</a>.</li>
-          <li><strong>Viable</strong>: pipes your feedback through GPT and hands back a summary. Unverified <a href="#s2">[2]</a>.</li>
-          <li><strong>Appbot, AppFollow</strong>: sentiment timelines for app reviews, $49–599/mo <a href="#s3">[3]</a>.</li>
-          <li><strong>Thematic</strong>: sells "every topic comes with supporting verbatims" as a <em>premium feature</em> <a href="#s4">[4]</a>.</li>
+          <li><strong>Medallia and Qualtrics XM</strong> dominate the enterprise tier. Both are built around sentiment and emotion scoring, with contracts that commonly run past $100K per year <a href="#s1">[1]</a>.</li>
+          <li><strong>Viable</strong> represents the newer LLM-first approach: it pipes your feedback through GPT and returns a generated summary, with no verification layer between the model and the customer <a href="#s2">[2]</a>.</li>
+          <li><strong>Appbot and AppFollow</strong> cover the app-review segment with sentiment timelines and topic dashboards, priced $49–599/mo <a href="#s3">[3]</a>.</li>
+          <li><strong>Thematic</strong> is the most interesting one. It markets "every topic comes with supporting verbatims" as a <em>premium differentiator</em> <a href="#s4">[4]</a>.</li>
         </ul>
         <p>
-          Evidence as an upsell. That's the tell.<br/>
-          Evidence should be the primitive.
+          That last point is the giveaway. When the market treats evidence as an upsell,
+          the core product is the absence of evidence. We built the inverse: evidence as the primitive,
+          everything else derived from it.
         </p>
 
-        <h2>Three cracks in the standard stack</h2>
+        <h2>Where the standard stack breaks</h2>
         <ul>
           <li><strong>Sentiment has a ceiling.</strong> Best models catch sarcasm ~70–75% of the time. Humans only agree ~80% <a href="#s5">[5]</a>. "Not bad at all" still misclassifies <a href="#s6">[6]</a>. A score silently averages over all of it.</li>
           <li><strong>Summaries lie.</strong> 70%+ of abstractive summaries in Google's XSum study contained hallucinated content <a href="#s7">[7]</a>. Frontier models in 2026 still invent content in ~1 of 10–15 summaries <a href="#s8">[8]</a>.</li>
@@ -159,7 +160,7 @@
         </figure>
 
         <h2>Follow one review through the pipeline</h2>
-        <p>Click each stage. Tiny example, real mechanics.</p>
+        <p>Click through the five stages below. The review is an example; the mechanics are exactly what runs in the system.</p>
         <div class="pipe-demo" id="pipeDemo">
           <div class="pipe-stages">
             <button class="pipe-stage active" data-stage="0">1 · review</button>
@@ -180,9 +181,10 @@
           big model extracts → cheap check verifies → small model scales → humans see evidence, not vibes.
         </p>
         <ul>
-          <li>Works for support tickets, survey verbatims, sales calls, bug reports.</li>
-          <li>Gets cheaper every year: distillation is now a product at OpenAI, AWS, and Google <a href="#s11">[11]</a><a href="#s12">[12]</a>.</li>
-          <li>And it answers the trust problem directly: you don't have to believe our model. You can read the quote.</li>
+          <li>The same architecture works for support tickets, survey verbatims, sales calls, and bug reports. Anywhere text arrives faster than humans can read it.</li>
+          <li>The economics keep improving. Frontier APIs run $2.50–$15 per million tokens; a small self-hosted model lands around $0.30–0.80 <a href="#s13">[13]</a>. At the scale of a live review stream, that gap is the difference between a product and a demo.</li>
+          <li>Distillation itself went from research trick to product line: OpenAI ships it in their API, AWS sells it on Bedrock, and Google built Gemini Flash by distilling Gemini Pro <a href="#s11">[11]</a><a href="#s12">[12]</a>.</li>
+          <li>And it answers the trust problem directly. You don't have to believe our model. You can read the quote.</li>
         </ul>
 
         <p>
@@ -205,6 +207,7 @@
           <li id="s10">Forrester via Harvard Business Review, "AI Has a Trust Problem," 2024. <a href="https://hbr.org/sponsored/2024/09/ai-has-a-trust-problem-heres-how-to-fix-it" target="_blank" rel="noreferrer">hbr.org</a></li>
           <li id="s11">OpenAI: Model Distillation in the API, 2024. <a href="https://openai.com/index/api-model-distillation/" target="_blank" rel="noreferrer">openai.com</a></li>
           <li id="s12">AWS: Bedrock Model Distillation ("up to 500% faster, 75% cheaper"), Dec 2024. <a href="https://aws.amazon.com/blogs/aws/build-faster-more-cost-efficient-highly-accurate-models-with-amazon-bedrock-model-distillation-preview/" target="_blank" rel="noreferrer">aws.amazon.com</a></li>
+          <li id="s13">LLM inference cost economics, API vs self-hosted (modeled estimates). <a href="https://blog.prompt20.com/posts/ai-inference-cost-economics/" target="_blank" rel="noreferrer">prompt20.com</a></li>
           <li>Also: Sanh et al., DistilBERT (97% of BERT at 40% smaller), 2019. <a href="https://arxiv.org/abs/1910.01108" target="_blank" rel="noreferrer">arxiv.org</a> · TofuEval, NAACL 2024. <a href="https://aclanthology.org/2024.naacl-long.251.pdf" target="_blank" rel="noreferrer">aclanthology.org</a></li>
         </ol>
       </div>
